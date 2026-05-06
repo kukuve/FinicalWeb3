@@ -3,6 +3,8 @@
 > An AI-powered news aggregator delivering concise daily intelligence capsules on Hong Kong stock markets and Web3, via a WeChat Mini Program.
 > 一款基于AI的新闻聚合器，通过微信小程序为港股市场和Web3领域提供精简的每日智能情报胶囊。
 
+> ⚠️ **Security Notice / 安全提示**: Never commit sensitive credentials (API keys, AppIDs, environment IDs) to Git. This project uses `.gitignore` to exclude `.env` files and private configs. Always use the `.env.example` template and fill in your own values. / 切勿将敏感凭据（API密钥、AppID、环境ID）提交到Git。本项目使用 `.gitignore` 排除 `.env` 文件和私有配置。请始终使用 `.env.example` 模板并填入你自己的值。
+
 ---
 
 ## Project Structure / 项目结构
@@ -69,7 +71,7 @@ External Data Sources / 外部数据源:
 
 1. Download [WeChat DevTools](https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html)
 2. **Import Project** → select the `/Users/mac/Finical_Web3` directory
-3. Use AppID: `wx918c33b8c2a53293` (or your own)
+3. Use AppID: `wx-your-appid-here` (or your own) / 使用 AppID：`wx-your-appid-here`（或你自己的）
 
 ### Step 2 — Create CloudBase environment / 创建云开发环境
 
@@ -80,6 +82,8 @@ External Data Sources / 外部数据源:
    ```js
    env: 'your-environment-id-here',
    ```
+
+> ⚠️ The Environment ID is tied to your WeChat CloudBase account — keep it private and never commit it to Git.
 
 ### Step 3 — Create Cloud Database collections / 创建云数据库集合
 
@@ -110,6 +114,8 @@ In the CloudBase console → Cloud Functions → `aggregator` → **Environment 
 | `OPENAI_API_KEY` | `sk-your-openai-key` |
 
 If not set, the aggregator falls back to extractive summarisation (no AI cost).
+
+> 🔐 **Keep your API key secret!** Never paste your real `OPENAI_API_KEY` into any file tracked by Git. Always inject it via the CloudBase console UI or environment variables at runtime. The `.gitignore` in this project already excludes `.env` files.
 
 ### Step 6 — Configure Scheduled Triggers / 配置定时触发器
 
@@ -225,6 +231,8 @@ All Mini Program queries call `finicalApi` via `wx.cloud.callFunction`: / 所有
 | `OPENAI_API_KEY` | *(empty) / (空)* | GPT-4o-mini for AI summaries. Falls back to extractive if unset. / 用于AI摘要的GPT-4o-mini密钥。未设置时自动降级为提取式摘要。 |
 | `DATABASE_URL` | `sqlite:///./data/finical.db` | SQLAlchemy DB URL. Change to `postgresql://` for production. / SQLAlchemy数据库URL。生产环境请改为 `postgresql://`。 |
 | `LOG_LEVEL` | `INFO` | Logging verbosity: DEBUG / INFO / WARNING / ERROR / 日志详细级别：DEBUG / INFO / WARNING / ERROR |
+
+> ⚠️ **Security Reminder / 安全提醒**: Copy `.env.example` to `.env` and fill in your real keys there. The `.env` file is excluded by `.gitignore` and will **never** be pushed to GitHub. Never hardcode API keys in source files. / 将 `.env.example` 复制为 `.env` 并在其中填入真实密钥。`.env` 文件已被 `.gitignore` 排除，**永远不会**被推送到 GitHub。切勿在源码中硬编码 API 密钥。
 
 ---
 

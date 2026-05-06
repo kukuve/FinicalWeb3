@@ -1,0 +1,231 @@
+/* pages/detail/index.wxss — Capsule Detail Page */
+
+page {
+  background-color: #0f172a;
+}
+
+.page {
+  min-height: 100vh;
+  background: #0f172a;
+  padding: 32rpx 32rpx 0;
+}
+
+/* ── Meta Strip ─────────────────────────────────────────── */
+.meta-strip {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  flex-wrap: wrap;
+  margin-bottom: 24rpx;
+}
+
+.domain-badge {
+  font-size: 24rpx;
+  font-weight: 600;
+  padding: 6rpx 16rpx;
+  border-radius: 10rpx;
+}
+
+.domain-hk {
+  background: rgba(251, 191, 36, 0.12);
+  color: #fbbf24;
+}
+
+.domain-web3 {
+  background: rgba(56, 189, 248, 0.12);
+  color: #38bdf8;
+}
+
+.category-badge {
+  font-size: 24rpx;
+  color: #64748b;
+  background: rgba(100, 116, 139, 0.12);
+  padding: 6rpx 14rpx;
+  border-radius: 10rpx;
+}
+
+.sentiment-badge {
+  font-size: 24rpx;
+  font-weight: 500;
+  padding: 6rpx 14rpx;
+  border-radius: 10rpx;
+}
+
+.sentiment-Positive {
+  background: rgba(52, 211, 153, 0.1);
+  color: #34d399;
+}
+
+.sentiment-Negative {
+  background: rgba(248, 113, 113, 0.1);
+  color: #f87171;
+}
+
+.sentiment-Neutral {
+  background: rgba(251, 191, 36, 0.1);
+  color: #fbbf24;
+}
+
+/* ── Title ──────────────────────────────────────────────── */
+.capsule-title {
+  display: block;
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #f1f5f9;
+  line-height: 1.35;
+  margin-bottom: 20rpx;
+}
+
+/* ── Source Row ─────────────────────────────────────────── */
+.source-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 28rpx;
+}
+
+.source-name {
+  font-size: 26rpx;
+  color: #38bdf8;
+  font-weight: 500;
+}
+
+.source-sep {
+  color: #475569;
+}
+
+.source-time {
+  font-size: 26rpx;
+  color: #64748b;
+}
+
+/* ── Divider ────────────────────────────────────────────── */
+.divider {
+  height: 1rpx;
+  background: rgba(255, 255, 255, 0.06);
+  margin: 8rpx 0 32rpx;
+}
+
+/* ── Section ────────────────────────────────────────────── */
+.section {
+  background: #1e293b;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 20rpx;
+}
+
+.section-icon {
+  font-size: 32rpx;
+}
+
+.section-title {
+  font-size: 26rpx;
+  color: #94a3b8;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+  text-transform: uppercase;
+}
+
+.capsule-summary {
+  display: block;
+  font-size: 30rpx;
+  color: #e2e8f0;
+  line-height: 1.7;
+  font-weight: 400;
+}
+
+.original-content {
+  display: block;
+  font-size: 26rpx;
+  color: #94a3b8;
+  line-height: 1.7;
+}
+
+/* ── Actions ────────────────────────────────────────────── */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  margin-top: 8rpx;
+}
+
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  background: #38bdf8;
+  color: #0f172a;
+  font-size: 30rpx;
+  font-weight: 600;
+  padding: 28rpx;
+  border-radius: 16rpx;
+  border: none;
+}
+
+.btn-primary:active { opacity: 0.85; }
+
+.btn-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  background: rgba(56, 189, 248, 0.1);
+  color: #38bdf8;
+  border: 1rpx solid rgba(56, 189, 248, 0.3);
+  font-size: 30rpx;
+  font-weight: 500;
+  padding: 28rpx;
+  border-radius: 16rpx;
+}
+
+.btn-secondary:active { opacity: 0.85; }
+
+.btn-icon {
+  font-size: 32rpx;
+}
+
+/* ── Loading / Error ────────────────────────────────────── */
+.loading-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+}
+
+.spinner {
+  width: 60rpx;
+  height: 60rpx;
+  border: 4rpx solid rgba(56, 189, 248, 0.2);
+  border-top: 4rpx solid #38bdf8;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.error-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+  gap: 24rpx;
+}
+
+.error-icon { font-size: 80rpx; }
+
+.error-text {
+  font-size: 28rpx;
+  color: #64748b;
+}

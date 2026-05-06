@@ -1,0 +1,75 @@
+<!-- pages/detail/index.wxml — Capsule Detail -->
+<view class="page" wx:if="{{capsule}}">
+
+  <!-- ── Metadata strip ─────────────────────────────────── -->
+  <view class="meta-strip">
+    <text class="domain-badge {{capsule.domain === 'HKStock' ? 'domain-hk' : 'domain-web3'}}">
+      {{capsule.domain === 'HKStock' ? '🇭🇰 HK Stock' : '⛓ Web3'}}
+    </text>
+    <text class="category-badge">{{capsule.category}}</text>
+    <text class="sentiment-badge sentiment-{{capsule.sentiment}}">
+      {{capsule.sentiment === 'Positive' ? '▲' : capsule.sentiment === 'Negative' ? '▼' : '●'}}
+      {{capsule.sentiment}}
+    </text>
+  </view>
+
+  <!-- ── Title ──────────────────────────────────────────── -->
+  <text class="capsule-title">{{capsule.title}}</text>
+
+  <!-- ── Source & time ─────────────────────────────────── -->
+  <view class="source-row">
+    <text class="source-name">{{capsule.source_name}}</text>
+    <text class="source-sep">·</text>
+    <text class="source-time">{{timeAgo}}</text>
+  </view>
+
+  <!-- ── Divider ───────────────────────────────────────── -->
+  <view class="divider"></view>
+
+  <!-- ── AI Capsule Summary ────────────────────────────── -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-icon">⚡</text>
+      <text class="section-title">AI Capsule Summary</text>
+    </view>
+    <text class="capsule-summary">{{capsule.summary}}</text>
+  </view>
+
+  <!-- ── Original Content (if available) ──────────────── -->
+  <view class="section" wx:if="{{capsule.content}}">
+    <view class="section-header">
+      <text class="section-icon">📄</text>
+      <text class="section-title">Original Excerpt</text>
+    </view>
+    <text class="original-content">{{capsule.content}}</text>
+  </view>
+
+  <!-- ── Action buttons ───────────────────────────────── -->
+  <view class="actions">
+    <button class="btn-primary" bindtap="copySourceLink">
+      <text class="btn-icon">🔗</text>
+      <text>Copy Source Link</text>
+    </button>
+    <button class="btn-secondary" bindtap="shareCard">
+      <text class="btn-icon">↑</text>
+      <text>Share</text>
+    </button>
+  </view>
+
+  <!-- ── Footer spacer ─────────────────────────────────── -->
+  <view style="height: 80rpx;"></view>
+
+</view>
+
+<!-- Loading state -->
+<view class="loading-box" wx:if="{{!capsule && loading}}">
+  <view class="spinner"></view>
+  <text style="margin-top:20rpx; color:#64748b; font-size:26rpx;">Loading capsule…</text>
+</view>
+
+<!-- Error state -->
+<view class="error-box" wx:if="{{!capsule && !loading}}">
+  <text class="error-icon">⚠️</text>
+  <text class="error-text">Could not load this capsule.</text>
+  <button class="btn-secondary" bindtap="goBack">Go Back</button>
+</view>

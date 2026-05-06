@@ -1,0 +1,91 @@
+<!-- pages/briefing/index.wxml — Daily Briefing -->
+<view class="page">
+
+  <!-- ── Header ────────────────────────────────────────── -->
+  <view class="page-header">
+    <text class="header-icon">📊</text>
+    <view>
+      <text class="header-title">Daily Briefing</text>
+      <text class="header-date">{{briefingDate}}</text>
+    </view>
+  </view>
+
+  <!-- ── Briefing Content ──────────────────────────────── -->
+  <view class="briefing-card" wx:if="{{briefing}}">
+    <text class="briefing-content">{{briefing.content}}</text>
+  </view>
+
+  <!-- ── Top Stories ───────────────────────────────────── -->
+  <view class="section-title-row" wx:if="{{topCapsules.length > 0}}">
+    <text class="section-title">⚡ Top Stories</text>
+    <text class="section-count">{{topCapsules.length}} articles</text>
+  </view>
+
+  <view
+    class="story-card"
+    wx:for="{{topCapsules}}"
+    wx:key="_id"
+    bindtap="goToDetail"
+    data-id="{{item._id}}"
+  >
+    <view class="story-rank">{{index + 1}}</view>
+    <view class="story-body">
+      <view class="story-meta">
+        <text class="domain-badge {{item.domain === 'HKStock' ? 'domain-hk' : 'domain-web3'}}">
+          {{item.domain === 'HKStock' ? '🇭🇰 HK' : '⛓ Web3'}}
+        </text>
+        <text class="story-source">{{item.source_name}}</text>
+      </view>
+      <text class="story-title">{{item.title}}</text>
+      <text class="story-summary">{{item.summary}}</text>
+    </view>
+  </view>
+
+  <!-- ── Market Snapshot ───────────────────────────────── -->
+  <view class="section-title-row" wx:if="{{snapshot.coins.length > 0}}">
+    <text class="section-title">💹 Market Snapshot</text>
+  </view>
+
+  <view class="market-grid" wx:if="{{snapshot.coins.length > 0}}">
+    <view class="market-item" wx:for="{{snapshot.coins}}" wx:key="id">
+      <view class="market-item-top">
+        <text class="coin-symbol">{{item.symbol}}</text>
+        <text class="coin-change {{item.change_24h >= 0 ? 'positive' : 'negative'}}">
+          {{item.change_24h >= 0 ? '+' : ''}}{{item.changeFormatted}}%
+        </text>
+      </view>
+      <text class="coin-name">{{item.name}}</text>
+      <text class="coin-price">${{item.priceFormatted}}</text>
+    </view>
+  </view>
+
+  <!-- ── Admin Actions (dev only) ─────────────────────── -->
+  <view class="admin-section">
+    <text class="admin-label">⚙️ Admin Tools</text>
+    <view class="admin-buttons">
+      <button class="admin-btn" bindtap="triggerAggregation" loading="{{triggering}}">
+        Trigger Aggregation
+      </button>
+      <button class="admin-btn" bindtap="triggerBriefing" loading="{{generatingBriefing}}">
+        Generate Briefing
+      </button>
+      <button class="admin-btn" bindtap="triggerSnapshot" loading="{{triggeringSnapshot}}">
+        Refresh Prices
+      </button>
+    </view>
+  </view>
+
+  <!-- ── Empty state ───────────────────────────────────── -->
+  <view class="empty-state" wx:if="{{!loading && !briefing}}">
+    <text class="empty-icon">📭</text>
+    <text>No briefing generated yet for today.</text>
+    <text class="empty-sub">Tap "Generate Briefing" above to create one now.</text>
+  </view>
+
+  <!-- ── Loading ───────────────────────────────────────── -->
+  <view class="loading-box" wx:if="{{loading}}">
+    <view class="spinner"></view>
+  </view>
+
+  <view style="height: 120rpx;"></view>
+</view>

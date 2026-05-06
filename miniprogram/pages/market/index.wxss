@@ -1,0 +1,565 @@
+/* pages/market/index.wxss — Hong Kong Stock Market Page */
+
+page {
+  background-color: #0f172a;
+}
+
+.page {
+  min-height: 100vh;
+  background: #0f172a;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Header ──────────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 56rpx 32rpx 20rpx;
+}
+
+.header-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #f1f5f9;
+  letter-spacing: -1rpx;
+}
+
+.date {
+  font-size: 24rpx;
+  color: #64748b;
+  margin-top: 4rpx;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+}
+
+.session-pill {
+  padding: 8rpx 20rpx;
+  border-radius: 40rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.session-open {
+  background: rgba(52, 211, 153, 0.12);
+  border: 1rpx solid rgba(52, 211, 153, 0.3);
+  color: #34d399;
+}
+
+.session-closed {
+  background: rgba(100, 116, 139, 0.12);
+  border: 1rpx solid rgba(100, 116, 139, 0.3);
+  color: #64748b;
+}
+
+/* ── Period Tabs ───────────────────────────────────────── */
+.period-tabs {
+  display: flex;
+  padding: 8rpx 24rpx 20rpx;
+  gap: 12rpx;
+}
+
+.period-tab {
+  padding: 12rpx 32rpx;
+  border-radius: 40rpx;
+  font-size: 26rpx;
+  color: #64748b;
+  font-weight: 500;
+  background: rgba(30, 41, 59, 0.6);
+  border: 1rpx solid rgba(255, 255, 255, 0.05);
+  transition: all 0.2s;
+}
+
+.period-tab:active {
+  opacity: 0.75;
+}
+
+.period-active {
+  background: rgba(251, 191, 36, 0.15);
+  border-color: rgba(251, 191, 36, 0.35);
+  color: #fbbf24;
+  font-weight: 600;
+}
+
+/* ── Chart Container ───────────────────────────────────── */
+.chart-container {
+  position: relative;
+  margin: 0 24rpx;
+  height: 380rpx;
+  background: #1e293b;
+  border-radius: 20rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.04);
+  overflow: hidden;
+}
+
+.market-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.chart-loading {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.6);
+  z-index: 10;
+}
+
+.spinner-sm {
+  width: 48rpx;
+  height: 48rpx;
+  border: 3rpx solid rgba(251, 191, 36, 0.2);
+  border-top: 3rpx solid #fbbf24;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+/* ── Event Tooltip ─────────────────────────────────────── */
+.event-tooltip {
+  position: absolute;
+  z-index: 20;
+  background: #0f172a;
+  border: 1rpx solid rgba(251, 191, 36, 0.3);
+  border-radius: 12rpx;
+  padding: 16rpx 20rpx;
+  width: 280rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+  opacity: 0;
+  transform: translateY(4rpx);
+  transition: opacity 0.15s, transform 0.15s;
+  pointer-events: none;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.4);
+}
+
+.tooltip-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tooltip-date {
+  font-size: 22rpx;
+  color: #fbbf24;
+  font-weight: 600;
+}
+
+.tooltip-label {
+  font-size: 24rpx;
+  color: #f1f5f9;
+  font-weight: 600;
+}
+
+.tooltip-detail {
+  font-size: 22rpx;
+  color: #94a3b8;
+  line-height: 1.5;
+}
+
+/* ── Legend ────────────────────────────────────────────── */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 20rpx 28rpx 8rpx;
+  gap: 16rpx;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 10rpx 18rpx;
+  background: rgba(30, 41, 59, 0.6);
+  border: 1rpx solid rgba(255, 255, 255, 0.05);
+  border-radius: 12rpx;
+  transition: all 0.2s;
+}
+
+.legend-item:active {
+  opacity: 0.75;
+}
+
+.legend-dimmed {
+  opacity: 0.4;
+}
+
+.legend-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.legend-name {
+  font-size: 24rpx;
+  color: #94a3b8;
+  font-weight: 500;
+  min-width: 80rpx;
+}
+
+.legend-value {
+  font-size: 24rpx;
+  color: #f1f5f9;
+  font-weight: 600;
+}
+
+.legend-change {
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.legend-change.positive { color: #34d399; }
+.legend-change.negative { color: #f87171; }
+
+/* ── Events Section ────────────────────────────────────── */
+.events-section {
+  padding: 12rpx 28rpx 4rpx;
+}
+
+.section-label {
+  display: block;
+  font-size: 24rpx;
+  color: #64748b;
+  font-weight: 600;
+  margin-bottom: 12rpx;
+  letter-spacing: 1rpx;
+}
+
+.events-strip {
+  white-space: nowrap;
+  padding-bottom: 8rpx;
+}
+
+.event-chip {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4rpx;
+  padding: 14rpx 20rpx;
+  margin-right: 14rpx;
+  border-radius: 14rpx;
+  background: #1e293b;
+  border: 1rpx solid rgba(255, 255, 255, 0.05);
+  min-width: 180rpx;
+  vertical-align: top;
+}
+
+.event-chip.positive {
+  border-color: rgba(52, 211, 153, 0.2);
+}
+
+.event-chip.negative {
+  border-color: rgba(248, 113, 113, 0.2);
+}
+
+.event-chip-date {
+  font-size: 20rpx;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.event-chip-label {
+  font-size: 24rpx;
+  color: #e2e8f0;
+  line-height: 1.3;
+  white-space: normal;
+  word-break: keep-all;
+}
+
+.event-chip.positive .event-chip-label { color: #34d399; }
+.event-chip.negative .event-chip-label { color: #f87171; }
+
+/* ── Analysis Section ──────────────────────────────────── */
+.analysis-section {
+  padding: 24rpx 28rpx 0;
+}
+
+.analysis-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.analysis-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.analysis-date {
+  font-size: 22rpx;
+  color: #475569;
+}
+
+/* ── Analyze Prompt & Button ──────────────────────────── */
+.analyze-prompt {
+  background: #1e293b;
+  border: 1rpx solid rgba(255, 255, 255, 0.06);
+  border-radius: 20rpx;
+  padding: 32rpx 28rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.analyze-prompt-header {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 16rpx;
+}
+
+.analyze-prompt-icon {
+  font-size: 40rpx;
+}
+
+.analyze-prompt-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.analyze-prompt-desc {
+  font-size: 24rpx;
+  color: #94a3b8;
+  line-height: 1.6;
+  margin-bottom: 24rpx;
+  padding: 0 8rpx;
+}
+
+.analyze-btn {
+  width: 100%;
+  padding: 24rpx 32rpx;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  text-align: center;
+  border: 2rpx solid;
+  transition: all 0.2s;
+}
+
+.analyze-btn-disabled {
+  background: rgba(100, 116, 139, 0.08);
+  border-color: rgba(100, 116, 139, 0.2);
+  color: #64748b;
+  opacity: 0.6;
+}
+
+.analyze-btn-active {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.15) 0%, rgba(245, 158, 11, 0.1) 100%);
+  border-color: rgba(251, 191, 36, 0.4);
+  color: #fbbf24;
+}
+
+.analyze-btn-active:active {
+  opacity: 0.8;
+  transform: scale(0.98);
+}
+
+/* ── Analyze Loading ───────────────────────────────────── */
+.analyze-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60rpx 0;
+  gap: 20rpx;
+}
+
+.analyze-loading-text {
+  font-size: 26rpx;
+  color: #64748b;
+}
+
+/* ── Analyst Persona Card ──────────────────────────── */
+.persona-card {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.06) 0%, rgba(99, 102, 241, 0.04) 100%);
+  border: 1rpx solid rgba(56, 189, 248, 0.15);
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.persona-hat-row {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  margin-bottom: 12rpx;
+}
+
+.persona-hat-icon {
+  font-size: 36rpx;
+}
+
+.persona-hat-label {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #38bdf8;
+  letter-spacing: -0.5rpx;
+}
+
+.persona-desc {
+  font-size: 24rpx;
+  color: #94a3b8;
+  line-height: 1.6;
+  margin-bottom: 16rpx;
+}
+
+.persona-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+}
+
+.persona-keyword {
+  font-size: 21rpx;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.1);
+  border: 1rpx solid rgba(56, 189, 248, 0.2);
+  border-radius: 20rpx;
+  padding: 6rpx 16rpx;
+  font-weight: 500;
+}
+
+/* Analysis cards */
+.analysis-card {
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  border: 1rpx solid;
+}
+
+.risk-card {
+  background: rgba(248, 113, 113, 0.05);
+  border-color: rgba(248, 113, 113, 0.12);
+}
+
+.opportunity-card {
+  background: rgba(52, 211, 153, 0.05);
+  border-color: rgba(52, 211, 153, 0.12);
+}
+
+.context-card {
+  background: rgba(56, 189, 248, 0.05);
+  border-color: rgba(56, 189, 248, 0.1);
+}
+
+.analysis-card-header {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  margin-bottom: 16rpx;
+}
+
+.analysis-icon {
+  font-size: 32rpx;
+}
+
+.analysis-card-title {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.analysis-item {
+  padding: 10rpx 0;
+  border-bottom: 1rpx solid rgba(255, 255, 255, 0.03);
+}
+
+.analysis-item:last-child {
+  border-bottom: none;
+}
+
+.analysis-text {
+  font-size: 25rpx;
+  color: #cbd5e1;
+  line-height: 1.6;
+  display: block;
+}
+
+/* Context rows */
+.context-row {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.context-date {
+  font-size: 22rpx;
+  color: #64748b;
+  min-width: 100rpx;
+  flex-shrink: 0;
+}
+
+.context-impact {
+  font-size: 22rpx;
+  flex-shrink: 0;
+}
+
+.context-impact.positive { color: #34d399; }
+.context-impact.negative { color: #f87171; }
+
+.context-label {
+  font-size: 24rpx;
+  color: #94a3b8;
+  line-height: 1.4;
+}
+
+/* ── Loading ──────────────────────────────────────────── */
+.loading-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 0;
+}
+
+.spinner {
+  width: 64rpx;
+  height: 64rpx;
+  border: 4rpx solid rgba(251, 191, 36, 0.15);
+  border-top: 4rpx solid #fbbf24;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Empty / Error ────────────────────────────────────── */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 40rpx;
+  color: #475569;
+  font-size: 28rpx;
+  text-align: center;
+  gap: 12rpx;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+}
+
+.empty-sub {
+  font-size: 24rpx;
+  color: #334155;
+}

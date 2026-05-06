@@ -1,0 +1,40 @@
+{
+  "pages": [
+    "pages/feed/index",
+    "pages/market/index",
+    "pages/detail/index",
+    "pages/briefing/index",
+    "pages/index/index",
+    "pages/example/index"
+  ],
+  "window": {
+    "backgroundColor": "#0f172a",
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#0f172a",
+    "navigationBarTitleText": "Finical",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "backgroundColor": "#1e293b",
+    "borderStyle": "black",
+    "selectedColor": "#38bdf8",
+    "color": "#64748b",
+    "list": [
+      {
+        "pagePath": "pages/feed/index",
+        "text": "Daily Feed"
+      },
+      {
+        "pagePath": "pages/market/index",
+        "text": "HK Market"
+      },
+      {
+        "pagePath": "pages/briefing/index",
+        "text": "Briefing"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

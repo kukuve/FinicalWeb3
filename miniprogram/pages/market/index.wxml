@@ -1,0 +1,185 @@
+<!-- pages/market/index.wxml — Hong Kong Stock Market Module -->
+<view class="page">
+
+  <!-- ── Header ─────────────────────────────────────────────── -->
+  <view class="header">
+    <view class="header-left">
+      <text class="logo">🇭🇰 HK Market</text>
+      <text class="date">{{today}}</text>
+    </view>
+    <view class="header-right">
+      <view class="session-pill {{sessionOpen ? 'session-open' : 'session-closed'}}">
+        <text>{{sessionLabel}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ── Period Tabs ──────────────────────────────────────── -->
+  <view class="period-tabs">
+    <view
+      class="period-tab {{activePeriod === item.key ? 'period-active' : ''}}"
+      wx:for="{{periods}}"
+      wx:key="key"
+      bindtap="switchPeriod"
+      data-key="{{item.key}}"
+    >
+      {{item.label}}
+    </view>
+  </view>
+
+  <!-- ── Chart Canvas ──────────────────────────────────────── -->
+  <view class="chart-container">
+    <canvas
+      type="2d"
+      id="marketCanvas"
+      class="market-canvas"
+      bindtouchstart="onCanvasTouch"
+      bindtouchmove="onCanvasTouchMove"
+      bindtouchend="onCanvasTouchEnd"
+    ></canvas>
+
+    <!-- Loading overlay for chart -->
+    <view class="chart-loading" wx:if="{{chartLoading}}">
+      <view class="spinner-sm"></view>
+    </view>
+
+    <!-- Event tooltip -->
+    <view class="event-tooltip {{eventTooltip.show ? 'tooltip-visible' : ''}}"
+          wx:if="{{eventTooltip.show}}"
+          style="left: {{eventTooltip.x}}px; top: {{eventTooltip.y}}px;">
+      <text class="tooltip-date">{{eventTooltip.date}}</text>
+      <text class="tooltip-label">{{eventTooltip.label}}</text>
+      <text class="tooltip-detail">{{eventTooltip.detail}}</text>
+    </view>
+  </view>
+
+  <!-- ── Index Legend ──────────────────────────────────────── -->
+  <view class="legend">
+    <view
+      class="legend-item {{item.active ? '' : 'legend-dimmed'}}"
+      wx:for="{{indices}}"
+      wx:key="id"
+      bindtap="toggleIndex"
+      data-id="{{item.id}}"
+    >
+      <view class="legend-dot" style="background: {{item.color}};"></view>
+      <text class="legend-name">{{item.name}}</text>
+      <text class="legend-value">{{item.latestValue}}</text>
+      <text class="legend-change {{item.latestChange >= 0 ? 'positive' : 'negative'}}">
+        {{item.latestChange >= 0 ? '+' : ''}}{{item.latestChange}}%
+      </text>
+    </view>
+  </view>
+
+  <!-- ── Event Annotations Strip ────────────────────────────── -->
+  <view class="events-section" wx:if="{{marketEvents.length > 0}}">
+    <text class="section-label">📌 Key Market Events</text>
+    <scroll-view class="events-strip" scroll-x>
+      <view
+        class="event-chip {{item.impact}}"
+        wx:for="{{marketEvents}}"
+        wx:key="date"
+        bindtap="showEventDetail"
+        data-event="{{item}}"
+      >
+        <text class="event-chip-date">{{item.dateShort}}</text>
+        <text class="event-chip-label">{{item.label}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- Daily Analysis: Risks & Opportunities -->
+  <view class="analysis-section">
+    <!-- Prompt / Button: shown before analysis is triggered -->
+    <view class="analyze-prompt" wx:if="{{!analysis && !analysisLoading}}">
+      <view class="analyze-prompt-header">
+        <text class="analyze-prompt-icon">📊</text>
+        <text class="analyze-prompt-title">Market Analysis</text>
+      </view>
+      <text class="analyze-prompt-desc">Tap a date or event on the chart above to unlock risk and opportunity insights for the {{activePeriodLabel}} window.</text>
+      <view class="analyze-btn {{analysisEnabled ? 'analyze-btn-active' : 'analyze-btn-disabled'}}" bindtap="runAnalysis">
+        <text>{{analysisEnabled ? 'Analyze Risks & Opportunities' : 'Tap chart to enable analysis'}}</text>
+      </view>
+    </view>
+
+    <!-- Loading state -->
+    <view class="analyze-loading" wx:if="{{analysisLoading}}">
+      <view class="spinner-sm"></view>
+      <text class="analyze-loading-text">Analyzing market conditions...</text>
+    </view>
+
+    <!-- Analysis results -->
+    <block wx:if="{{analysis && !analysisLoading}}">
+      <view class="analysis-header">
+        <text class="analysis-title">📊 Market Analysis</text>
+        <text class="analysis-date">{{activePeriodLabel}} | {{analysis.date}}</text>
+      </view>
+
+      <!-- Analyst Persona Card -->
+      <view class="persona-card" wx:if="{{analysis.analystPersona}}">
+        <view class="persona-hat-row">
+          <text class="persona-hat-icon">🎩</text>
+          <text class="persona-hat-label">{{analysis.analystPersona.hat}}</text>
+        </view>
+        <view class="persona-desc">{{analysis.analystPersona.description}}</view>
+        <view class="persona-keywords" wx:if="{{analysis.analystPersona.analysisKeywords.length > 0}}">
+          <text class="persona-keyword" wx:for="{{analysis.analystPersona.analysisKeywords}}" wx:key="*this" wx:for-item="kw">{{kw}}</text>
+        </view>
+      </view>
+
+      <!-- Risks -->
+      <view class="analysis-card risk-card">
+        <view class="analysis-card-header">
+          <text class="analysis-icon">⚠️</text>
+          <text class="analysis-card-title">{{analysis.analystPersona.analysisLabel}}</text>
+        </view>
+        <view class="analysis-item" wx:for="{{analysis.analysisResults}}" wx:key="index">
+          <text class="analysis-text">{{item}}</text>
+        </view>
+      </view>
+
+      <!-- Opportunities -->
+      <view class="analysis-card opportunity-card">
+        <view class="analysis-card-header">
+          <text class="analysis-icon">💡</text>
+          <text class="analysis-card-title">{{analysis.analystPersona.opportunityLabel}}</text>
+        </view>
+        <view class="analysis-item" wx:for="{{analysis.potentialOpportunities}}" wx:key="index">
+          <text class="analysis-text">{{item}}</text>
+        </view>
+      </view>
+
+      <!-- Recent events context -->
+      <view class="analysis-card context-card" wx:if="{{analysis.recentEvents.length > 0}}">
+        <view class="analysis-card-header">
+          <text class="analysis-icon">🕐</text>
+          <text class="analysis-card-title">Recent Market Context</text>
+        </view>
+        <view class="analysis-item" wx:for="{{analysis.recentEvents}}" wx:key="date">
+          <view class="context-row">
+            <text class="context-date">{{item.date}}</text>
+            <text class="context-impact {{item.impact === 'positive' ? 'positive' : item.impact === 'negative' ? 'negative' : ''}}">
+              {{item.impact === 'positive' ? '▲' : item.impact === 'negative' ? '▼' : '●'}}
+            </text>
+            <text class="context-label">{{item.label}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- ── Loading ────────────────────────────────────────────── -->
+  <view class="loading-box" wx:if="{{loading}}">
+    <view class="spinner"></view>
+    <text class="text-muted" style="margin-top:24rpx;">Loading market data...</text>
+  </view>
+
+  <!-- ── Error ──────────────────────────────────────────────── -->
+  <view class="empty-state" wx:if="{{!loading && error}}">
+    <text class="empty-icon">📉</text>
+    <text>{{error}}</text>
+    <text class="empty-sub">Pull to refresh to try again.</text>
+  </view>
+
+  <view style="height: 80rpx;"></view>
+</view>

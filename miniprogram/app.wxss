@@ -1,0 +1,106 @@
+/**
+ * app.wxss — Finical Global Styles
+ * Dark navy theme with sky-blue accents
+ */
+
+page {
+  background-color: #0f172a;
+  color: #e2e8f0;
+  font-family: -apple-system, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+/* Layout */
+.container {
+  min-height: 100vh;
+  background-color: #0f172a;
+}
+
+/* Typography */
+.text-primary   { color: #f1f5f9; }
+.text-secondary { color: #94a3b8; }
+.text-muted     { color: #64748b; }
+.text-accent    { color: #38bdf8; }
+.text-positive  { color: #34d399; }
+.text-negative  { color: #f87171; }
+.text-neutral   { color: #fbbf24; }
+
+/* Badges */
+.badge {
+  display: inline-block;
+  font-size: 22rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 8rpx;
+  font-weight: 500;
+}
+
+.badge-hk {
+  background: rgba(251, 191, 36, 0.15);
+  color: #fbbf24;
+}
+
+.badge-web3 {
+  background: rgba(56, 189, 248, 0.12);
+  color: #38bdf8;
+}
+
+.badge-category {
+  background: rgba(148, 163, 184, 0.1);
+  color: #94a3b8;
+}
+
+/* Card */
+.card {
+  background: #1e293b;
+  border-radius: 16rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+}
+
+/* Button reset */
+button {
+  background: initial;
+  padding: 0;
+  margin: 0;
+  border: none;
+  line-height: normal;
+}
+
+button::after {
+  border: none;
+}
+
+/* Divider */
+.divider {
+  height: 2rpx;
+  background: rgba(255, 255, 255, 0.06);
+  margin: 24rpx 0;
+}
+
+/* Loading spinner */
+.loading-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80rpx 0;
+  color: #64748b;
+  font-size: 28rpx;
+}
+
+/* Empty state */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 40rpx;
+  color: #475569;
+  font-size: 28rpx;
+  text-align: center;
+}
+
+.empty-state .empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 24rpx;
+}

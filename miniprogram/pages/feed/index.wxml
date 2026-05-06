@@ -1,0 +1,124 @@
+<!-- pages/feed/index.wxml — Finical Daily Feed -->
+<view class="page">
+
+  <!-- ── Header ─────────────────────────────────────────────── -->
+  <view class="header">
+    <view class="header-left">
+      <text class="logo">⚡ Finical</text>
+      <text class="date">{{today}}</text>
+    </view>
+    <view class="header-right">
+      <view class="stats-pill" wx:if="{{stats.totalToday > 0}}">
+        <text>{{stats.totalToday}} capsules</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ── Daily Briefing Banner ──────────────────────────────── -->
+  <view class="briefing-banner" wx:if="{{briefing}}" bindtap="goToBriefing">
+    <view class="briefing-icon">📊</view>
+    <view class="briefing-text">
+      <text class="briefing-label">Daily Briefing</text>
+      <text class="briefing-title">{{briefing.title}}</text>
+      <text class="briefing-preview">{{briefingPreview}}</text>
+    </view>
+    <text class="briefing-arrow">›</text>
+  </view>
+
+  <!-- ── Market Snapshot Strip ──────────────────────────────── -->
+  <scroll-view class="market-strip" scroll-x wx:if="{{snapshot.coins.length > 0}}">
+    <view class="coin-item" wx:for="{{snapshot.coins}}" wx:key="id">
+      <text class="coin-symbol">{{item.symbol}}</text>
+      <text class="coin-price">${{item.priceFormatted}}</text>
+      <text class="coin-change {{item.change_24h >= 0 ? 'positive' : 'negative'}}">
+        {{item.change_24h >= 0 ? '+' : ''}}{{item.changeFormatted}}%
+      </text>
+    </view>
+  </scroll-view>
+
+  <!-- ── Category Tabs ──────────────────────────────────────── -->
+  <view class="tabs">
+    <view
+      class="tab {{activeTab === tab.key ? 'tab-active' : ''}}"
+      wx:for="{{tabs}}"
+      wx:key="key"
+      bindtap="switchTab"
+      data-key="{{item.key}}"
+    >
+      {{item.label}}
+      <text class="tab-count" wx:if="{{item.count > 0}}">{{item.count}}</text>
+    </view>
+  </view>
+
+  <!-- ── Feed List ───────────────────────────────────────────── -->
+  <scroll-view
+    class="feed"
+    scroll-y
+    refresher-enabled
+    refresher-triggered="{{refreshing}}"
+    bindrefresherrefresh="onRefresh"
+    bindscrolltolower="onScrollToLower"
+  >
+    <!-- Loading skeleton -->
+    <view wx:if="{{loading && capsules.length === 0}}" class="skeleton-list">
+      <view class="skeleton-card" wx:for="{{[1,2,3,4,5]}}" wx:key="index">
+        <view class="skeleton-line w-30"></view>
+        <view class="skeleton-line w-80 mt-12"></view>
+        <view class="skeleton-line w-60 mt-8"></view>
+        <view class="skeleton-line w-40 mt-16"></view>
+      </view>
+    </view>
+
+    <!-- Capsule cards -->
+    <block wx:if="{{!loading || capsules.length > 0}}">
+      <view
+        class="capsule-card"
+        wx:for="{{capsules}}"
+        wx:key="_id"
+        bindtap="goToDetail"
+        data-id="{{item._id}}"
+      >
+        <!-- Card header: domain + category + sentiment -->
+        <view class="card-meta-row">
+          <view class="meta-left">
+            <text class="domain-badge {{item.domain === 'HKStock' ? 'domain-hk' : 'domain-web3'}}">
+              {{item.domain === 'HKStock' ? '🇭🇰 HK Stock' : '⛓ Web3'}}
+            </text>
+            <text class="category-badge">{{item.category}}</text>
+          </view>
+          <text class="sentiment-dot {{item.sentiment === 'Positive' ? 'dot-positive' : item.sentiment === 'Negative' ? 'dot-negative' : 'dot-neutral'}}">
+            {{item.sentiment === 'Positive' ? '▲' : item.sentiment === 'Negative' ? '▼' : '●'}} {{item.sentiment}}
+          </text>
+        </view>
+
+        <!-- Title -->
+        <text class="capsule-title">{{item.title}}</text>
+
+        <!-- Summary -->
+        <text class="capsule-summary">{{item.summary}}</text>
+
+        <!-- Footer -->
+        <view class="card-footer">
+          <text class="source-name">{{item.source_name}}</text>
+          <text class="capsule-time">{{item.timeAgo}}</text>
+        </view>
+      </view>
+
+      <!-- Empty state -->
+      <view wx:if="{{capsules.length === 0 && !loading}}" class="empty-state">
+        <text class="empty-icon">📰</text>
+        <text>No capsules yet for today.</text>
+        <text class="empty-sub">Pull down to refresh or check back in a few minutes.</text>
+      </view>
+
+      <!-- Load more indicator -->
+      <view class="load-more" wx:if="{{loadingMore}}">
+        <text class="text-muted">Loading more…</text>
+      </view>
+      <view class="end-mark" wx:if="{{!hasMore && capsules.length > 0}}">
+        <text class="text-muted">─ You're all caught up ─</text>
+      </view>
+    </block>
+  </scroll-view>
+
+</view>

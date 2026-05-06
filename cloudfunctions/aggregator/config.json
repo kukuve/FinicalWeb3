@@ -1,0 +1,15 @@
+{
+  "timeout": 300,
+  "triggers": [
+    {
+      "name": "aggregatorTimer",
+      "type": "timer",
+      "config": "0 0 */2 * * * *"
+    },
+    {
+      "name": "briefingTimer",
+      "type": "timer",
+      "config": "0 0 7 * * * *"
+    }
+  ]
+}

@@ -1,0 +1,345 @@
+/* pages/feed/index.wxss — Finical Feed Page */
+
+page {
+  background-color: #0f172a;
+}
+
+.page {
+  min-height: 100vh;
+  background: #0f172a;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Header ────────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 56rpx 32rpx 20rpx;
+}
+
+.header-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #f1f5f9;
+  letter-spacing: -1rpx;
+}
+
+.date {
+  font-size: 24rpx;
+  color: #64748b;
+  margin-top: 4rpx;
+}
+
+.stats-pill {
+  background: rgba(56, 189, 248, 0.12);
+  border: 1rpx solid rgba(56, 189, 248, 0.3);
+  border-radius: 40rpx;
+  padding: 8rpx 20rpx;
+  font-size: 24rpx;
+  color: #38bdf8;
+}
+
+/* ── Briefing Banner ────────────────────────────────────── */
+.briefing-banner {
+  display: flex;
+  align-items: center;
+  margin: 16rpx 24rpx;
+  padding: 24rpx 28rpx;
+  background: linear-gradient(135deg, #1e3a5f 0%, #1e293b 100%);
+  border: 1rpx solid rgba(56, 189, 248, 0.2);
+  border-radius: 20rpx;
+  gap: 20rpx;
+}
+
+.briefing-icon {
+  font-size: 48rpx;
+  flex-shrink: 0;
+}
+
+.briefing-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.briefing-label {
+  font-size: 22rpx;
+  color: #38bdf8;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+  text-transform: uppercase;
+  margin-bottom: 6rpx;
+}
+
+.briefing-title {
+  font-size: 28rpx;
+  color: #f1f5f9;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.briefing-preview {
+  font-size: 24rpx;
+  color: #94a3b8;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.briefing-arrow {
+  font-size: 48rpx;
+  color: #38bdf8;
+  flex-shrink: 0;
+}
+
+/* ── Market Strip ───────────────────────────────────────── */
+.market-strip {
+  white-space: nowrap;
+  padding: 12rpx 24rpx;
+  border-bottom: 1rpx solid rgba(255,255,255,0.05);
+}
+
+.coin-item {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  margin-right: 32rpx;
+  min-width: 120rpx;
+}
+
+.coin-symbol {
+  font-size: 22rpx;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.coin-price {
+  font-size: 26rpx;
+  color: #f1f5f9;
+  font-weight: 600;
+  margin-top: 4rpx;
+}
+
+.coin-change {
+  font-size: 22rpx;
+  margin-top: 2rpx;
+}
+
+.coin-change.positive { color: #34d399; }
+.coin-change.negative { color: #f87171; }
+
+/* ── Tabs ───────────────────────────────────────────────── */
+.tabs {
+  display: flex;
+  padding: 16rpx 24rpx;
+  gap: 16rpx;
+  border-bottom: 1rpx solid rgba(255,255,255,0.06);
+}
+
+.tab {
+  padding: 12rpx 28rpx;
+  border-radius: 40rpx;
+  font-size: 26rpx;
+  color: #64748b;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  transition: all 0.2s;
+}
+
+.tab-active {
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+  font-weight: 600;
+}
+
+.tab-count {
+  font-size: 20rpx;
+  background: rgba(56, 189, 248, 0.2);
+  color: #38bdf8;
+  padding: 2rpx 10rpx;
+  border-radius: 20rpx;
+}
+
+/* ── Feed ───────────────────────────────────────────────── */
+.feed {
+  flex: 1;
+  padding: 20rpx 24rpx 120rpx;
+  height: calc(100vh - 360rpx);
+}
+
+/* ── Capsule Card ───────────────────────────────────────── */
+.capsule-card {
+  background: #1e293b;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  border: 1rpx solid rgba(255,255,255,0.04);
+}
+
+.capsule-card:active {
+  opacity: 0.85;
+}
+
+.card-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.meta-left {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  flex-wrap: wrap;
+}
+
+.domain-badge {
+  font-size: 22rpx;
+  font-weight: 600;
+  padding: 4rpx 14rpx;
+  border-radius: 8rpx;
+}
+
+.domain-hk {
+  background: rgba(251, 191, 36, 0.12);
+  color: #fbbf24;
+}
+
+.domain-web3 {
+  background: rgba(56, 189, 248, 0.12);
+  color: #38bdf8;
+}
+
+.category-badge {
+  font-size: 22rpx;
+  color: #64748b;
+  background: rgba(100, 116, 139, 0.12);
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+}
+
+.sentiment-dot {
+  font-size: 22rpx;
+  font-weight: 500;
+}
+
+.dot-positive { color: #34d399; }
+.dot-negative { color: #f87171; }
+.dot-neutral  { color: #fbbf24; }
+
+.capsule-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #f1f5f9;
+  line-height: 1.4;
+  margin-bottom: 14rpx;
+}
+
+.capsule-summary {
+  display: block;
+  font-size: 26rpx;
+  color: #94a3b8;
+  line-height: 1.6;
+  margin-bottom: 20rpx;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.source-name {
+  font-size: 22rpx;
+  color: #475569;
+  font-weight: 500;
+}
+
+.capsule-time {
+  font-size: 22rpx;
+  color: #475569;
+}
+
+/* ── Empty / Loading States ─────────────────────────────── */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 40rpx;
+  color: #475569;
+  font-size: 28rpx;
+  text-align: center;
+  gap: 12rpx;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+}
+
+.empty-sub {
+  font-size: 24rpx;
+  color: #334155;
+}
+
+/* Skeleton */
+.skeleton-list {
+  padding: 8rpx 0;
+}
+
+.skeleton-card {
+  background: #1e293b;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+}
+
+.skeleton-line {
+  height: 20rpx;
+  background: linear-gradient(90deg, #334155 25%, #3d526b 50%, #334155 75%);
+  background-size: 200% 100%;
+  border-radius: 10rpx;
+  animation: shimmer 1.4s infinite;
+}
+
+.w-30  { width: 30%; }
+.w-60  { width: 60%; }
+.w-80  { width: 80%; }
+.w-40  { width: 40%; }
+.mt-8  { margin-top: 8rpx; }
+.mt-12 { margin-top: 12rpx; }
+.mt-16 { margin-top: 16rpx; }
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Load more / end */
+.load-more, .end-mark {
+  text-align: center;
+  padding: 32rpx;
+  font-size: 26rpx;
+  color: #475569;
+}

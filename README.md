@@ -5,7 +5,20 @@
 
 > ⚠️ **Security Notice / 安全提示**: Never commit sensitive credentials (API keys, AppIDs, environment IDs) to Git. This project uses `.gitignore` to exclude `.env` files and private configs. Always use the `.env.example` template and fill in your own values. / 切勿将敏感凭据（API密钥、AppID、环境ID）提交到Git。本项目使用 `.gitignore` 排除 `.env` 文件和私有配置。请始终使用 `.env.example` 模板并填入你自己的值。
 
+
 ---
+## Project Display
+<p align="center">
+<img width="816" height="811" alt="Web3" src="https://github.com/user-attachments/assets/65ca800c-ffe2-481e-aec1-ad90a5e11da4" />
+<img width="938" height="927" alt="TriggerNews" src="https://github.com/user-attachments/assets/eac3174d-8d00-4780-b3d1-a3675ad49e82" />
+<img width="880" height="901" alt="HKStock" src="https://github.com/user-attachments/assets/f797d46d-b803-4ba1-a46a-3d8d3af30d76" />
+<img width="457" height="791" alt="Market" src="https://github.com/user-attachments/assets/bb9024e4-4e86-4b3e-be21-3408bf0ba647" />
+<img width="556" height="576" alt="DailyBriefing" src="https://github.com/user-attachments/assets/7d410f3b-86aa-4531-a828-5c11314d5f78" />
+
+
+
+</p>
+
 
 ## Project Structure / 项目结构
 
